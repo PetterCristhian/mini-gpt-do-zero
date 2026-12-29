@@ -1,0 +1,23 @@
+Corpus: 6000 documentos de treino, 324168 tokens | vocabulário 512
+Modelo: 136960 parâmetros | contexto 64, dim 64, 4 cabeças, 2 blocos
+Treino: 5000 passos, batch 16, lr 0.003, semente 42, 8 workers
+Loss de quem chuta ao acaso: ln(512) = 6.2383
+passo     1 | loss treino 6.2599 | loss validação 6.2444 | 2s
+passo   333 | loss treino 2.1112 | loss validação 0.5856 | 50s
+passo   666 | loss treino 0.5044 | loss validação 0.4741 | 125s
+passo   999 | loss treino 0.4617 | loss validação 0.4602 | 206s
+passo  1332 | loss treino 0.4461 | loss validação 0.4524 | 285s
+passo  1665 | loss treino 0.4344 | loss validação 0.4335 | 360s
+passo  1998 | loss treino 0.4266 | loss validação 0.4240 | 435s
+passo  2331 | loss treino 0.4181 | loss validação 0.4227 | 509s
+passo  2664 | loss treino 0.4147 | loss validação 0.4184 | 585s
+passo  2997 | loss treino 0.4104 | loss validação 0.4161 | 659s
+passo  3330 | loss treino 0.4075 | loss validação 0.4131 | 733s
+passo  3663 | loss treino 0.4018 | loss validação 0.4077 | 808s
+passo  3996 | loss treino 0.3993 | loss validação 0.4060 | 882s
+passo  4329 | loss treino 0.3977 | loss validação 0.4044 | 957s
+passo  4662 | loss treino 0.3930 | loss validação 0.4047 | 1031s
+passo  4995 | loss treino 0.3907 | loss validação 0.4035 | 1106s
+passo  5000 | loss treino 0.3928 | loss validação 0.4033 | 1109s
+Melhor passo: 5000 | validação 0.4033 | teste 0.3980 | perplexidade no teste 1.49
+Modelo salvo em models/longo-64.json

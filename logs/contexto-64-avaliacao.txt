@@ -1,7 +1,7 @@
-Modelo: mini-gpt | 500 textos gerados sem prompt, temperatura 0.8
+Modelo: contexto-64 | 500 textos gerados sem prompt, temperatura 0.8
 Loss no teste prevendo só pelo token anterior (bigrama): 1.6520
 Coerentes (um único assunto, retomado depois): 92.8% | nos textos reais de teste: 100.0%
-Sem trocar nomes (até duas pessoas, fora das reuniões): 30.7% | nos textos reais de teste: 100.0%
+Repetir um nome já citado, nos textos de teste: acerta 5.8%, probabilidade média 5.0% (acaso: 5.0%, 514 casos)
 Textos que não existem no treino: 100.0%
 Frases que não existem no treino: 28.0%
 

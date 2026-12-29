@@ -1,0 +1,13 @@
+Modelo: longo-96 | 500 textos gerados sem prompt, temperatura 0.8
+Loss no teste prevendo só pelo token anterior (bigrama): 1.6520
+Coerentes (um único assunto, retomado depois): 99.6% | nos textos reais de teste: 100.0%
+Repetir um nome já citado, nos textos de teste: acerta 5.4%, probabilidade média 5.0% (acaso: 5.0%, 514 casos)
+Textos que não existem no treino: 100.0%
+Frases que não existem no treino: 26.2%
+
+Primeiros textos gerados:
+- Na sexta-feira, Vítor entrou na equipe da auditoria. Tatiana mostrou como usar o repositório de documentos para achar os modelos de contrato. As dúvidas sobre o repositório de documentos devem ser enviadas a João.
+- João, do financeiro, pediu a compra de duas cadeiras para a sala de reunião. Elisa aprovou o pedido na quinta-feira. Uma semana depois, as cadeiras foram entregues a Sérgio.
+- Diego marcou uma reunião sobre a pesquisa de clima para segunda-feira, às dez horas. Também participou Marina, do comercial. O grupo decidiu divulgar os resultados para todos. Bruno vai acompanhar a pesquisa de clima até o fim do mês.
+- Na terça-feira, Renata reuniu a equipe na sala azul para discutir a segurança dos dados. Olívia e Paulo participaram. O grupo decidiu trocar as senhas a cada trimestre. Olívia vai acompanhar a segurança dos dados até o fim do mês.
+- Sérgio, do jurídico, pediu a compra de seis luminárias para a recepção. Diego aprovou o pedido na terça-feira. As luminárias chegaram na terça-feira e João conferiu a entrega.

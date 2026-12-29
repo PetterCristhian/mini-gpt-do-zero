@@ -14,15 +14,19 @@ const { values: args } = parseArgs({
   options: {
     data: { type: 'string', default: 'dataset' },
     name: { type: 'string', default: 'mini-gpt' },
-    steps: { type: 'string', default: '1500' },
-    batch: { type: 'string', default: '16' },
+    steps: { type: 'string', default: '5000' },
+    batch: { type: 'string', default: '11' },
     lr: { type: 'string', default: '0.003' },
     vocab: { type: 'string', default: '512' },
-    context: { type: 'string', default: '64' },
+    context: { type: 'string', default: '96' },
     dim: { type: 'string', default: '64' },
     heads: { type: 'string', default: '4' },
     layers: { type: 'string', default: '2' },
+    /** Desvio padrão dos embeddings no início do treino. */
+    'embedding-std': { type: 'string', default: '0.02' },
     limit: { type: 'string', default: '0' },
+    /** Janelas começam no início de um documento, como na geração. Bom quando o documento cabe no contexto. */
+    align: { type: 'boolean', default: false },
     seed: { type: 'string', default: '42' },
     workers: { type: 'string', default: String(Math.min(8, availableParallelism())) },
   },
@@ -59,7 +63,7 @@ for (const [split, ids] of Object.entries(data))
 const size = countParams(config);
 const shared = () => new Float32Array(new SharedArrayBuffer(size * 4));
 const model = new MiniGPT(config, shared(), new Float32Array(size));
-model.initialize(rng);
+model.initialize(rng, Number(args['embedding-std']));
 
 // 3. Workers
 const pool = Array.from({ length: Number(args.workers) }, () => {
@@ -100,9 +104,11 @@ const history: { step: number; train: number; validation: number }[] = [];
 const best = { step: 0, loss: Infinity, params: new Float32Array(size) };
 const every = Math.max(1, Math.round(steps / 15)), warmup = Math.min(100, steps / 10);
 let running = 0, count = 0;
+const lastStart = data.train.length - config.context - 1;
+const origins = args.align ? Array.from(data.train.keys()).filter((i) => data.train[i] === END && i < lastStart) : null;
 
 for (let step = 1; step <= steps; step++) {
-  const starts = Array.from({ length: batch }, () => Math.floor(rng() * (data.train.length - config.context - 1)));
+  const starts = Array.from({ length: batch }, () => origins ? origins[Math.floor(rng() * origins.length)] : Math.floor(rng() * lastStart));
   running += await run('train', starts, true);
   count++;
 

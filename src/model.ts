@@ -71,8 +71,9 @@ export class MiniGPT {
     this.logits = p.buffer(vocabSize);
   }
 
-  initialize(rng: Rng): void {
+  initialize(rng: Rng, embeddingStd = 0.02): void {
     for (let i = 0; i < this.params.length; i++) this.params[i] = 0.02 * gaussian(rng);
+    for (let i = 0; i < this.tokens.length; i++) this.tokens[i] *= embeddingStd / 0.02;
     for (const norm of [this.normOut, ...this.blocks.flatMap((b) => [b.norm1, b.norm2])]) norm.gain.fill(1);
     // As saídas somadas ao caminho principal começam menores, para a soma não crescer com o número de blocos.
     const scale = 1 / Math.sqrt(2 * this.blocks.length);

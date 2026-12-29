@@ -4,7 +4,7 @@ import { parseArgs } from 'node:util';
 import { PEOPLE, SUBJECTS } from './corpus.ts';
 import { loadModel } from './model.ts';
 import { createRng } from './random.ts';
-import { generate } from './sampling.ts';
+import { encodePrompt, generate, nextToken } from './sampling.ts';
 import { END } from './tokenizer.ts';
 
 const { values: args } = parseArgs({
@@ -27,9 +27,22 @@ const coherent = (doc: string) => {
   const counts = patterns.map((p) => doc.match(p)?.length ?? 0).filter(Boolean);
   return counts.length === 1 && counts[0] >= 2 && doc.endsWith('.');
 };
-/** Fora das reuniões, todo documento real tem só duas pessoas; uma terceira indica que o modelo trocou um nome. */
-const twoPeople = (doc: string) => PEOPLE.filter((p) => doc.includes(p)).length <= 2;
-const notMeeting = (doc: string) => !/reuni/.test(doc);
+/** Nos textos reais de teste em que o último nome já tinha aparecido: o modelo põe o nome certo em primeiro lugar? */
+function nameCopy(): string {
+  const names = new RegExp(PEOPLE.join('|'), 'g');
+  let hits = 0, probability = 0, total = 0;
+  for (const doc of test) {
+    const found = [...doc.matchAll(names)], last = found.at(-1);
+    if (!last || !found.slice(0, -1).some((m) => m[0] === last[0])) continue;
+    const next = nextToken(model, encodePrompt(tokenizer, doc.slice(0, last.index)));
+    const [id] = tokenizer.encode(` ${last[0]}`);
+    if (next[0].id === id) hits++;
+    probability += next.find((c) => c.id === id)!.p;
+    total++;
+  }
+  const pct = (x: number) => `${((100 * x) / total).toFixed(1)}%`;
+  return `acerta ${pct(hits)}, probabilidade média ${pct(probability)} (acaso: ${(100 / PEOPLE.length).toFixed(1)}%, ${total} casos)`;
+}
 const percent = (docs: string[], ok: (d: string) => boolean) => `${((100 * docs.filter(ok).length) / docs.length).toFixed(1)}%`;
 
 const rng = createRng(7);
@@ -54,7 +67,7 @@ const report = [
   `Modelo: ${args.name} | ${texts.length} textos gerados sem prompt, temperatura ${args.temperature}`,
   `Loss no teste prevendo só pelo token anterior (bigrama): ${(bigram / n).toFixed(4)}`,
   `Coerentes (um único assunto, retomado depois): ${percent(texts, coherent)} | nos textos reais de teste: ${percent(test, coherent)}`,
-  `Sem trocar nomes (até duas pessoas, fora das reuniões): ${percent(texts.filter(notMeeting), twoPeople)} | nos textos reais de teste: ${percent(test.filter(notMeeting), twoPeople)}`,
+  `Repetir um nome já citado, nos textos de teste: ${nameCopy()}`,
   `Textos que não existem no treino: ${percent(texts, (d) => !seenDocs.has(d))}`,
   `Frases que não existem no treino: ${percent(texts.flatMap(sentences), (s) => !seenSentences.has(s))}`,
   '', 'Primeiros textos gerados:', ...texts.slice(0, 5).map((t) => `- ${t}`),
