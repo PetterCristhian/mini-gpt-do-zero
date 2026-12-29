@@ -1,0 +1,23 @@
+{
+  "name": "mini-gpt-do-zero",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Mini GPT treinável escrito do zero em TypeScript/Node: BPE, embeddings, atenção, loss, treino e geração",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dataset": "node src/corpus.ts",
+    "train": "node src/train.ts",
+    "generate": "node src/generate.ts",
+    "inspect": "node src/inspect.ts",
+    "evaluate": "node src/evaluate.ts",
+    "test": "node --test \"test/*.test.ts\"",
+    "typecheck": "tsc"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^7.1.2"
+  }
+}

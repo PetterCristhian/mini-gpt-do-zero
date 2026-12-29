@@ -1,0 +1,22 @@
+Corpus: 60 documentos de treino, 3251 tokens | vocabulário 512
+Modelo: 136960 parâmetros | contexto 64, dim 64, 4 cabeças, 2 blocos
+Treino: 600 passos, batch 16, lr 0.003, semente 42, 4 workers
+Loss de quem chuta ao acaso: ln(512) = 6.2383
+passo     1 | loss treino 6.2337 | loss validação 6.2275 | 6s
+passo    40 | loss treino 5.5484 | loss validação 4.7320 | 32s
+passo    80 | loss treino 3.2862 | loss validação 2.8126 | 59s
+passo   120 | loss treino 1.7390 | loss validação 2.2448 | 86s
+passo   160 | loss treino 1.0832 | loss validação 1.9316 | 114s
+passo   200 | loss treino 0.6470 | loss validação 1.8482 | 141s
+passo   240 | loss treino 0.4367 | loss validação 1.8700 | 168s
+passo   280 | loss treino 0.3164 | loss validação 1.9409 | 195s
+passo   320 | loss treino 0.2369 | loss validação 1.9977 | 222s
+passo   360 | loss treino 0.1928 | loss validação 2.0766 | 249s
+passo   400 | loss treino 0.1635 | loss validação 2.0829 | 275s
+passo   440 | loss treino 0.1371 | loss validação 2.1273 | 303s
+passo   480 | loss treino 0.1264 | loss validação 2.1515 | 329s
+passo   520 | loss treino 0.1120 | loss validação 2.1625 | 357s
+passo   560 | loss treino 0.1046 | loss validação 2.1629 | 385s
+passo   600 | loss treino 0.1030 | loss validação 2.1731 | 411s
+Melhor passo: 200 | validação 1.8482 | teste 1.8617 | perplexidade no teste 6.43
+Modelo salvo em models/overfitting.json

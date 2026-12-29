@@ -1,0 +1,22 @@
+Corpus: 6000 documentos de treino, 324168 tokens | vocabulário 512
+Modelo: 136960 parâmetros | contexto 64, dim 64, 4 cabeças, 2 blocos
+Treino: 1500 passos, batch 16, lr 0.003, semente 42, 8 workers
+Loss de quem chuta ao acaso: ln(512) = 6.2383
+passo     1 | loss treino 6.2599 | loss validação 6.2444 | 3s
+passo   100 | loss treino 4.5196 | loss validação 2.3848 | 32s
+passo   200 | loss treino 1.5639 | loss validação 0.9908 | 63s
+passo   300 | loss treino 0.7718 | loss validação 0.6281 | 93s
+passo   400 | loss treino 0.5677 | loss validação 0.5443 | 123s
+passo   500 | loss treino 0.5050 | loss validação 0.4925 | 154s
+passo   600 | loss treino 0.4791 | loss validação 0.4746 | 184s
+passo   700 | loss treino 0.4600 | loss validação 0.4592 | 214s
+passo   800 | loss treino 0.4516 | loss validação 0.4495 | 244s
+passo   900 | loss treino 0.4376 | loss validação 0.4393 | 274s
+passo  1000 | loss treino 0.4303 | loss validação 0.4367 | 304s
+passo  1100 | loss treino 0.4253 | loss validação 0.4230 | 335s
+passo  1200 | loss treino 0.4156 | loss validação 0.4182 | 366s
+passo  1300 | loss treino 0.4110 | loss validação 0.4151 | 396s
+passo  1400 | loss treino 0.4068 | loss validação 0.4126 | 424s
+passo  1500 | loss treino 0.4020 | loss validação 0.4106 | 447s
+Melhor passo: 1500 | validação 0.4106 | teste 0.4066 | perplexidade no teste 1.50
+Modelo salvo em models/mini-gpt.json

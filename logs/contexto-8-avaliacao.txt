@@ -1,0 +1,13 @@
+Modelo: contexto-8 | 500 textos gerados sem prompt, temperatura 0.8
+Loss no teste prevendo só pelo token anterior (bigrama): 1.6520
+Coerentes (um único assunto, retomado depois): 22.4% | nos textos reais de teste: 100.0%
+Sem trocar nomes (até duas pessoas, fora das reuniões): 35.3% | nos textos reais de teste: 100.0%
+Textos que não existem no treino: 100.0%
+Frases que não existem no treino: 40.6%
+
+Primeiros textos gerados:
+- Na sexta-feira, Diego entrou na equipe da logística. Heitor mostrou como usar o painel de indicadores para ler os números do mês. Agora Heitor já usa o painel de indicadores sem ajuda.
+- O comercial precisava de quatro lousas, e Gabriela fez o pedido. Nelson aprovou o pedido na terça-feira. Uma semana depois, os teclados foram entregues a Gabriela.
+- A câmera do comercial mostrava a imagem escura. Fábio analisou o caso e trocou a fonte. Com isso, a impressora ficou em ordem e Diego encerrou o chamado.
+- Na sexta-feira, Gabriela reuniu a equipe na sala azul para discutir o orçamento anual até o fim do mês.
+- Na terça-feira, João reuniu a equipe na sala verde para discutir a migração do sistema. Karen e Renata participaram. O grupo decidiu cortar gastos com viagens. Bruno vai acompanhar o orçamento anual. Também participou Ana, do atendimento. O grupo decidiu ouvir cada equipe em separado. Carla enviou a ata sobre a pesquisa de clima. Tatiana e Carla participaram. O grupo decidiu corrigir os erros graves antes. Karen vai acompanhar o lançamento do aplicativo para quinta-feira, às quinze horas. Também

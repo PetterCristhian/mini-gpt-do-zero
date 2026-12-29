@@ -1,0 +1,22 @@
+Corpus: 6000 documentos de treino, 324168 tokens | vocabulário 512
+Modelo: 133376 parâmetros | contexto 8, dim 64, 4 cabeças, 2 blocos
+Treino: 1500 passos, batch 128, lr 0.003, semente 42, 4 workers
+Loss de quem chuta ao acaso: ln(512) = 6.2383
+passo     1 | loss treino 6.2656 | loss validação 6.2614 | 6s
+passo   100 | loss treino 4.4966 | loss validação 2.2710 | 62s
+passo   200 | loss treino 1.4307 | loss validação 1.0028 | 119s
+passo   300 | loss treino 0.8880 | loss validação 0.8172 | 177s
+passo   400 | loss treino 0.7899 | loss validação 0.7625 | 234s
+passo   500 | loss treino 0.7483 | loss validação 0.7458 | 291s
+passo   600 | loss treino 0.7269 | loss validação 0.7222 | 349s
+passo   700 | loss treino 0.7141 | loss validação 0.7037 | 407s
+passo   800 | loss treino 0.6995 | loss validação 0.6957 | 451s
+passo   900 | loss treino 0.6885 | loss validação 0.6845 | 479s
+passo  1000 | loss treino 0.6719 | loss validação 0.6736 | 506s
+passo  1100 | loss treino 0.6657 | loss validação 0.6692 | 529s
+passo  1200 | loss treino 0.6539 | loss validação 0.6593 | 555s
+passo  1300 | loss treino 0.6509 | loss validação 0.6539 | 582s
+passo  1400 | loss treino 0.6467 | loss validação 0.6494 | 610s
+passo  1500 | loss treino 0.6438 | loss validação 0.6475 | 637s
+Melhor passo: 1500 | validação 0.6475 | teste 0.6474 | perplexidade no teste 1.91
+Modelo salvo em models/contexto-8.json

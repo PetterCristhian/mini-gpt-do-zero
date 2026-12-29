@@ -1,0 +1,13 @@
+Modelo: mini-gpt | 500 textos gerados sem prompt, temperatura 0.8
+Loss no teste prevendo só pelo token anterior (bigrama): 1.6520
+Coerentes (um único assunto, retomado depois): 92.8% | nos textos reais de teste: 100.0%
+Sem trocar nomes (até duas pessoas, fora das reuniões): 30.7% | nos textos reais de teste: 100.0%
+Textos que não existem no treino: 100.0%
+Frases que não existem no treino: 28.0%
+
+Primeiros textos gerados:
+- O jurídico precisava de quatro cadeiras, e Nelson fez o pedido. Karen aprovou o pedido na segunda-feira. Uma semana depois, as cadeiras foram entregues a Carla.
+- Sérgio, do financeiro, pediu a compra de quatro luminárias para o espaço de estudo. Sérgio aprovou o pedido na segunda-feira. As luminárias chegaram na sexta-feira e João conferiu a entrega.
+- O telefone da logística não completava as chamadas, e Heitor abriu um chamado. João analisou o caso e corrigiu o ramal. Depois disso, o telefone voltou a funcionar.
+- Na quinta-feira, Sérgio reuniu a equipe na sala azul para discutir a política de férias. Também participou Bruno, do atendimento. O grupo decidiu publicar um calendário único. Renata enviou a ata sobre a política de férias no mesmo dia.
+- Na terça-feira, Diego entrou na equipe da engenharia. Marina mostrou como usar o repositório de documentos para achar os modelos de contrato. Agora Olívia já usa o repositório de documentos sem ajuda.
